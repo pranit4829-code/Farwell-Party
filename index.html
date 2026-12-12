@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farewell Party Invitation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1b1035, #49306f, #171027);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.invitation {
+    width: 100%;
+    max-width: 550px;
+    background: #fffaf2;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    border: 3px solid #d5ad62;
+}
+
+.top {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.top .star {
+    font-size: 35px;
+    color: #b58a39;
+}
+
+h1 {
+    color: #39204f;
+    font-size: 34px;
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+.top p {
+    color: #806b91;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.message {
+    text-align: center;
+    color: #65536e;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.divider {
+    width: 80px;
+    height: 3px;
+    background: #c49b4e;
+    margin: 18px auto;
+}
+
+label {
+    display: block;
+    color: #39204f;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8c9df;
+    border-radius: 9px;
+    background: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #9263b6;
+    box-shadow: 0 0 5px #d4b5ed;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #39204f, #79539a);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px #c5b1d3;
+}
+
+#success {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+    color: #367b47;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.footer {
+    text-align: center;
+    color: #9a8057;
+    margin-top: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="invitation">
+
+    <div class="top">
+        <div class="star">✦ ✧ ✦</div>
+        <h1>FAREWELL PARTY</h1>
+        <p>A NIGHT TO REMEMBER</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="message">
+        Every ending brings a new beginning!
+        <br>
+        Join us for an unforgettable evening
+        filled with memories, laughter and celebration.
+        <br>
+        <strong>You are cordially invited!</strong>
+    </div>
+
+    <form id="farewellForm">
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label>Class / Section</label>
+        <input type="text" id="class" placeholder="e.g. Class 6-A" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Will you attend the party?</label>
+        <select id="attendance" required>
+            <option value="">Select an option</option>
+            <option value="Yes">Yes, I'll be there!</option>
+            <option value="No">Sorry, I cannot attend</option>
+        </select>
+
+        <label>Number of Guests</label>
+        <select id="guests">
+            <option value="0">Just me</option>
+            <option value="1">1 additional guest</option>
+            <option value="2">2 additional guests</option>
+            <option value="3">3 additional guests</option>
+        </select>
+
+        <label>Special Message (Optional)</label>
+        <textarea id="message" placeholder="Write a message for your friends..."></textarea>
+
+        <button type="submit">CONFIRM INVITATION ✨</button>
+
+    </form>
+
+    <div id="success"></div>
+
+    <div class="footer">
+        ✦ GOOD FRIENDS • GREAT MEMORIES • FOREVER ✦
+    </div>
+
+</div>
+
+<script>
+document.getElementById("farewellForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const attendance = document.getElementById("attendance").value;
+
+    document.getElementById("success").style.display = "block";
+
+    document.getElementById("success").innerHTML =
+        "✨ Thank you, " + name + "!<br>" +
+        (attendance === "Yes"
+        ? "Your attendance is confirmed. See you at the party!"
+        : "Thank you for responding. We will miss you!") +
+        "<br><br>🎉 Let the memories begin!";
+
+    document.getElementById("farewellForm").reset();
+});
+</script>
+
+</body>
+</html>
